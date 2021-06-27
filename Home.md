@@ -18,7 +18,7 @@ $success = kirby()->email([
         'html' => '<h1>Headline</h1><p>Text</p>',
         'text' => "Headline\n\nText",
     ],
-    'transport' => postmark()->transport(),
+    'transport' => postmark()->transport(), // plugin helper to get SMTP config array
 ])->isSent();
 ```
 
@@ -36,3 +36,5 @@ $sendResult = $client->sendEmail("<sender signature>",
 // Getting the MessageID from the response
 echo $sendResult->MessageID;
 ```
+
+> NOTE: I will add some more fluent helpers at some point later. Stay tuned.
