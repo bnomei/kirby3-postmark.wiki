@@ -14,7 +14,7 @@ You can also set a callback if you use the [dotenv Plugin](https://github.com/bn
 ```php
 return [
     // other config settings ...
-    'bnomei.postmark.apitoken' => function() { return env('POSTMARK_TOKEN'); },
+    'bnomei.postmark.apitoken' => function() { return env('POSTMARK_SERVER_TOKEN'); },
 ];
 ```
 
