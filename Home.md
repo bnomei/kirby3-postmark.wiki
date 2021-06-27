@@ -21,3 +21,18 @@ $success = kirby()->email([
     'transport' => postmark()->transport(),
 ])->isSent();
 ```
+
+## Sending via PHP lib (work in progress)
+https://github.com/wildbit/postmark-php/wiki/Getting-Started#sending-your-first-email
+
+```php
+$client = postmark()->client();
+$sendResult = $client->sendEmail("<sender signature>", 
+    "ben@example.com", 
+    "Hello from Postmark!",
+    "This is just a friendly 'hello' from your friends at Postmark."
+);
+
+// Getting the MessageID from the response
+echo $sendResult->MessageID;
+```
